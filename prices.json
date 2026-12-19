@@ -1,0 +1,140 @@
+{
+ "stand": "18.12.2026",
+ "items": [
+  {
+   "set": "Delta-Herrschaft",
+   "type": "display",
+   "packs": 36,
+   "price": 165.99,
+   "market": null,
+   "note": "Pokémon Center DE. Deal gesehen: 145,48 €",
+   "date": "Nov 2026"
+  },
+  {
+   "set": "Delta-Herrschaft",
+   "type": "bundle",
+   "packs": 6,
+   "price": 27.99,
+   "market": 29.94,
+   "note": "Pokémon Center DE; Amazon 29,94 €",
+   "date": "Dez 2026"
+  },
+  {
+   "set": "Delta-Herrschaft",
+   "type": "etb",
+   "packs": 11,
+   "price": 61.99,
+   "market": null,
+   "note": "Pokémon-Center-Version mit 11 Boostern",
+   "date": "Okt 2026"
+  },
+  {
+   "set": "Dunkelnacht",
+   "type": "etb",
+   "packs": 9,
+   "price": 52.99,
+   "market": null,
+   "note": "Deal-Preis Amazon",
+   "date": "2026"
+  },
+  {
+   "set": "Erhabene Helden",
+   "type": "etb",
+   "packs": 9,
+   "price": 52.99,
+   "market": null,
+   "note": "Deal-Preis",
+   "date": "2026"
+  },
+  {
+   "set": "30 Jahre Jubiläum",
+   "type": "etb",
+   "packs": 9,
+   "price": 54.99,
+   "market": 189.9,
+   "note": "UVP 54,99 €, Markt (Geizhals) ab 189,90 €",
+   "date": "Sep 2026"
+  },
+  {
+   "set": "Mega-Entwicklung",
+   "type": "display",
+   "packs": 36,
+   "price": null,
+   "market": 219.9,
+   "note": "Gate to the Games, lieferbar",
+   "date": "Dez 2026"
+  },
+  {
+   "set": "Flinke Fäuste",
+   "type": "display",
+   "packs": 36,
+   "price": null,
+   "market": 199.9,
+   "note": "Vorbestellung, ab 06.02.2027",
+   "date": "Dez 2026"
+  },
+  {
+   "set": "Reisegefährten",
+   "type": "display",
+   "packs": 36,
+   "price": 99.99,
+   "market": 199.9,
+   "note": "Tiefstpreis laut Geizhals 99,99 €; jetzt ~199,90 €",
+   "date": "Dez 2026"
+  },
+  {
+   "set": "Stürmische Funken",
+   "type": "bundle",
+   "packs": 6,
+   "price": 29.94,
+   "market": null,
+   "note": "Amazon.de",
+   "date": "2026"
+  },
+  {
+   "set": "Stürmische Funken",
+   "type": "display",
+   "packs": 36,
+   "price": null,
+   "market": 399.95,
+   "note": "Ausverkauftes Set, Sammlerpreis",
+   "date": "Dez 2026"
+  },
+  {
+   "set": "Ewige Rivalen",
+   "type": "display",
+   "packs": 36,
+   "price": null,
+   "market": 349.9,
+   "note": "Ausverkauftes Set, Sammlerpreis",
+   "date": "Dez 2026"
+  },
+  {
+   "set": "Stellarkrone",
+   "type": "display",
+   "packs": 36,
+   "price": null,
+   "market": 399.9,
+   "note": "Ausverkauftes Set, Sammlerpreis",
+   "date": "Dez 2026"
+  },
+  {
+   "set": "Gewalten der Zeit",
+   "type": "display",
+   "packs": 36,
+   "price": null,
+   "market": 319.9,
+   "note": "Ausverkauftes Set, Sammlerpreis",
+   "date": "Dez 2026"
+  },
+  {
+   "set": "Paradoxrift",
+   "type": "display",
+   "packs": 36,
+   "price": null,
+   "market": 299.9,
+   "note": "Ausverkauftes Set, Sammlerpreis",
+   "date": "Dez 2026"
+  }
+ ]
+}

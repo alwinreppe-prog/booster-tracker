@@ -1,0 +1,775 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Booster-Tracker</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#d8352a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Booster">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#1d1f24; --muted:#6b6f78; --line:#e3e1da;
+  --accent:#d8352a; --accent-ink:#fff; --soft:#fbeeed;
+  --good:#1f8a4c; --good-bg:#e3f4ea; --ok:#a86a00; --ok-bg:#fbf0d9; --bad:#c02a2a; --bad-bg:#fbe3e3;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#15171b; --card:#1e2126; --ink:#eceef2; --muted:#9aa0aa; --line:#2e3239;
+    --accent:#ff5a4e; --accent-ink:#1a0d0c; --soft:#2c1d1c;
+    --good:#4cc98a; --good-bg:#16301f; --ok:#f0b44a; --ok-bg:#33280f; --bad:#ff6b6b; --bad-bg:#371919;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;gap:10px;padding:14px 0 8px}
+.logo{width:28px;height:28px;border-radius:50%;background:linear-gradient(var(--accent) 0 46%,var(--ink) 46% 54%,#fff 54%);border:2px solid var(--ink);position:relative;flex:none}
+.logo::after{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+h1{font-size:18px;margin:0;font-weight:700;letter-spacing:-.01em}
+nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:0}
+nav button{background:none;border:0;color:var(--muted);font:inherit;font-weight:600;padding:10px 12px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+nav button.on{color:var(--ink);border-bottom-color:var(--accent)}
+main{padding:18px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:16px}
+h2{font-size:16px;margin:0 0 12px}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);font-weight:600}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px;width:100%}
+input,select,textarea{font-size:16px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px}
+.btn{font:inherit;font-weight:600;border-radius:8px;padding:9px 14px;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.small{padding:5px 9px;font-size:13px}
+.btn.ghost{border-color:transparent;background:none;color:var(--muted)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.spacer{flex:1}
+.preview{margin-top:12px;padding:12px;border-radius:10px;background:var(--soft);display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.big{font-size:22px;font-weight:700}
+.muted{color:var(--muted)}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;white-space:nowrap}
+.b-good{color:var(--good);background:var(--good-bg)}
+.b-ok{color:var(--ok);background:var(--ok-bg)}
+.b-bad{color:var(--bad);background:var(--bad-bg)}
+.b-none{color:var(--muted);background:var(--bg);border:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:9px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td.num,th.num{text-align:right;white-space:nowrap}
+.tablewrap{overflow-x:auto}
+.kpis{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi .v{font-size:22px;font-weight:700}
+.empty{color:var(--muted);text-align:center;padding:24px 8px}
+.hidden{display:none}
+.ac{position:relative}
+.ac-list{position:absolute;left:0;right:0;top:100%;margin-top:4px;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.15);max-height:260px;overflow-y:auto;z-index:20;display:none}
+.ac-list.open{display:block}
+.ac-item{padding:10px 12px;cursor:pointer;color:var(--ink);font-weight:500;font-size:15px;border-bottom:1px solid var(--line)}
+.ac-item:last-child{border-bottom:0}
+.ac-item small{color:var(--muted);font-weight:400;margin-left:6px}
+.ac-item.act,.ac-item:hover{background:var(--soft)}
+.ac-item mark{background:none;color:var(--accent);font-weight:700}
+.tip{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.tip:last-child{border-bottom:0}
+.tip .rank{flex:none;width:30px;height:30px;border-radius:50%;background:var(--soft);color:var(--accent);font-weight:800;display:flex;align-items:center;justify-content:center}
+.tip .body{flex:1;min-width:0}
+.tip .pp{font-size:20px;font-weight:800;white-space:nowrap;text-align:right}
+small.hint{color:var(--muted);font-size:12px;font-weight:400}
+@media (max-width:640px){
+  .hide-sm{display:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top"><div class="logo"></div><h1>Booster-Tracker</h1></div>
+    <nav id="nav">
+      <button data-tab="kaeufe" class="on">Käufe</button>
+      <button data-tab="tipps">Tipps</button>
+      <button data-tab="rechner">Rechner</button>
+      <button data-tab="ziele">Gute Preise</button>
+      <button data-tab="markt">Marktpreise</button>
+      <button data-tab="stats">Statistik</button>
+      <button data-tab="backup">Backup</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- KÄUFE -->
+<section id="tab-kaeufe">
+  <div class="card">
+    <h2 id="formTitle">Neuer Kauf</h2>
+    <form id="buyForm" autocomplete="off">
+      <input type="hidden" id="f-id">
+      <div class="grid">
+        <label>Datum<input type="date" id="f-date" required></label>
+        <label>Set<input id="f-set" data-ac="sets" placeholder="z. B. Prismatische Entwicklungen" required></label>
+        <label>Produkt-Typ<select id="f-type"></select></label>
+        <label>Booster pro Stück<input id="f-packs" inputmode="numeric" required></label>
+        <label>Preis pro Stück (€)<input id="f-price" inputmode="decimal" placeholder="0,00" required></label>
+        <label>Anzahl<input id="f-qty" inputmode="numeric" value="1" required></label>
+        <label>Edition <small class="hint">(optional)</small><input id="f-ed" data-ac="eds" placeholder="z. B. Pokémon Center Edition"></label>
+        <label>Shop<input id="f-shop" list="shopList" placeholder="optional"></label>
+        <label>Notiz<input id="f-notes" placeholder="optional"></label>
+      </div>
+      <div class="preview" id="buyPreview"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn primary" type="submit" id="saveBtn">Kauf speichern</button>
+        <button class="btn hidden" type="button" id="cancelEdit">Abbrechen</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="row" style="margin-bottom:10px">
+      <h2 style="margin:0">Meine Käufe</h2><div class="spacer"></div>
+      <input id="search" data-x placeholder="Suchen (Set, Shop …)" style="max-width:240px">
+    </div>
+    <div class="tablewrap"><table id="buyTable"></table></div>
+  </div>
+</section>
+
+<!-- RECHNER -->
+<section id="tab-rechner" class="hidden">
+  <div class="card">
+    <h2>Angebot prüfen</h2>
+    <p class="muted" style="margin-top:-4px">Preis eingeben und sofort sehen, was ein Booster kostet und ob das ein guter Deal ist.</p>
+    <div class="grid">
+      <label>Set <small class="hint">(optional)</small><input id="c-set" data-ac="sets"></label>
+      <label>Produkt-Typ<select id="c-type"></select></label>
+      <label>Booster<input id="c-packs" inputmode="numeric"></label>
+      <label>Preis (€)<input id="c-price" inputmode="decimal" placeholder="0,00"></label>
+    </div>
+    <div class="preview" id="calcPreview"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn" id="calcToBuy">Als Kauf übernehmen</button>
+      <button class="btn" id="calcToTarget">Als guten Preis merken</button>
+    </div>
+  </div>
+</section>
+
+<!-- ZIELE -->
+<section id="tab-ziele" class="hidden">
+  <div class="card">
+    <h2>Guten Preis festhalten</h2>
+    <p class="muted" style="margin-top:-4px">Lass das Set leer, wenn der Preis für alle Sets dieses Typs gelten soll. Ein Eintrag mit Set hat Vorrang.</p>
+    <form id="targetForm" autocomplete="off">
+      <input type="hidden" id="t-id">
+      <div class="grid">
+        <label>Set <small class="hint">(leer = alle)</small><input id="t-set" data-ac="sets"></label>
+        <label>Produkt-Typ<select id="t-type"></select></label>
+        <label>Guter Preis fürs Produkt (€)<input id="t-price" inputmode="decimal" placeholder="0,00" required></label>
+        <label>Notiz<input id="t-notes" placeholder="z. B. Black Friday"></label>
+      </div>
+      <div class="preview" id="targetPreview"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn primary" type="submit" id="tSave">Speichern</button>
+        <button class="btn hidden" type="button" id="tCancel">Abbrechen</button>
+      </div>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Meine guten Preise</h2>
+    <div class="tablewrap"><table id="targetTable"></table></div>
+    <p class="muted" style="font-size:13px;margin-bottom:0">Bewertung: <span class="badge b-good">Guter Preis</span> bis zum Zielpreis, <span class="badge b-ok">OK</span> bis 15 % darüber, <span class="badge b-bad">Teuer</span> darüber.</p>
+  </div>
+</section>
+
+<!-- TIPPS -->
+<section id="tab-tipps" class="hidden">
+  <div class="card">
+    <h2>Gerade guter Preis</h2>
+    <p class="muted" style="margin-top:-4px">Sets, die laut den letzten Marktpreisen (Stand <span class="t-stand"></span>) günstig pro Booster zu haben sind. Unter „Marktpreise“ kannst du die Preise aktualisieren.</p>
+    <div id="tipsGood"></div>
+  </div>
+  <div class="card">
+    <h2>Fairer Preis</h2>
+    <p class="muted" style="margin-top:-4px">Nicht super günstig, aber okay, wenn du das Set willst.</p>
+    <div id="tipsFair"></div>
+  </div>
+  <div class="card">
+    <h2>Gerade überteuert</h2>
+    <p class="muted" style="margin-top:-4px">Lieber abwarten oder nur kaufen, wenn du es als Sammlerstück willst.</p>
+    <div id="tipsBad"></div>
+  </div>
+</section>
+
+<!-- MARKT -->
+<section id="tab-markt" class="hidden">
+  <div class="card">
+    <h2>Marktpreise &amp; Richtwerte</h2>
+    <p class="muted" style="margin-top:-4px">Recherchierte Preise aus deutschen Quellen (Pokémon Center DE, Geizhals, deutsche Händler, mydealz). <strong>Stand: <span id="m-stand">18.12.2026</span>.</strong> Preise ändern sich schnell. Prüf vor dem Kauf mit den Such-Knöpfen unten.</p>
+    <div class="row" style="margin-bottom:10px">
+      <input id="m-search" data-ac="sets" placeholder="Set suchen …" style="max-width:240px">
+      <div class="spacer"></div>
+      <button class="btn primary small" id="m-update">↻ Preise aktualisieren</button>
+      <label class="btn small" style="flex-direction:row;color:var(--ink);font-size:13px">Preisdatei laden<input type="file" id="m-file" accept=".json,application/json" class="hidden"></label>
+    </div>
+    <p id="m-msg" class="muted hidden" style="font-size:13px;margin:0 0 10px"></p>
+    <div class="tablewrap"><table id="marketTable"></table></div>
+    <p class="muted" style="font-size:13px;margin-bottom:0"><strong>Faustregel neue Sets:</strong> Display um 4,50 € pro Booster oder weniger ist gut. Bundle und Top-Trainer-Box liegen meist bei 4,70–6 € pro Booster. Alles deutlich über 7 € pro Booster ist Sammler- oder Scalper-Preis.</p>
+  </div>
+
+  <div class="card">
+    <h2>Selbst online prüfen</h2>
+    <p class="muted" style="margin-top:-4px">Nur seriöse Seiten, die nach Deutschland liefern. Set eintippen, dann öffnet sich die Suche im Browser (dafür brauchst du Internet).</p>
+    <div class="grid" style="margin-bottom:10px">
+      <label>Set / Produkt<input id="m-q" data-ac="sets" placeholder="z. B. Delta-Herrschaft Display"></label>
+    </div>
+    <div class="row" id="shopBtns"></div>
+    <ul class="muted" style="font-size:13px;margin:12px 0 0;padding-left:18px;line-height:1.6">
+      <li><strong>Geizhals / idealo:</strong> Preisvergleich nur über geprüfte Händler, inkl. Preisverlauf. Am besten für „Was ist gerade ein normaler Preis?“</li>
+      <li><strong>Cardmarket:</strong> größter europäischer Marktplatz. Nur bei Verkäufern mit vielen Verkäufen und sehr guter Bewertung kaufen, Ware wird über Treuhand bezahlt.</li>
+      <li><strong>Pokémon Center DE:</strong> offizieller Shop, Originalpreise, oft mit Kauflimit.</li>
+      <li><strong>Amazon.de:</strong> nur „Verkauf und Versand durch Amazon“ nehmen, nicht Drittanbieter.</li>
+      <li><strong>mydealz:</strong> Community-Schnäppchen, gut um zu sehen, was zuletzt ein Top-Preis war.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="tab-stats" class="hidden">
+  <div class="kpis" id="kpis" style="margin-bottom:16px"></div>
+  <div class="card"><h2>Nach Set</h2><div class="tablewrap"><table id="bySet"></table></div></div>
+  <div class="card"><h2>Nach Produkt-Typ</h2><div class="tablewrap"><table id="byType"></table></div></div>
+</section>
+
+<!-- BACKUP -->
+<section id="tab-backup" class="hidden">
+  <div class="card">
+    <h2>Backup</h2>
+    <p class="muted" style="margin-top:-4px">Deine Daten liegen nur in diesem Browser auf diesem Gerät. Mach ab und zu ein Backup, damit nichts verloren geht, wenn du den Browser-Speicher löschst.</p>
+    <div class="row">
+      <button class="btn primary" id="exportJson">Backup herunterladen (.json)</button>
+      <label class="btn" style="flex-direction:row;color:var(--ink);font-size:15px">Backup laden<input type="file" id="importJson" accept=".json,application/json" class="hidden"></label>
+      <button class="btn" id="exportCsv">Käufe als CSV (Excel)</button>
+    </div>
+    <p id="storageWarn" class="badge b-bad hidden" style="margin-top:12px">Achtung: Der Browser erlaubt hier kein dauerhaftes Speichern. Bitte nutze die Backup-Funktion.</p>
+  </div>
+</section>
+
+</main>
+
+<datalist id="setList"></datalist>
+<datalist id="shopList"></datalist>
+
+<script>
+const TYPES = [
+  {id:'display',   name:'Display (36 Booster)',    packs:36},
+  {id:'display18', name:'Halb-Display (18)',       packs:18},
+  {id:'etb',       name:'Top-Trainer-Box',         packs:9},
+  {id:'bundle',    name:'Booster-Bundle',          packs:6},
+  {id:'upc',       name:'Ultra-Premium-Kollektion',packs:16},
+  {id:'collection',name:'Kollektion / Box',        packs:4},
+  {id:'tin',       name:'Tin',                     packs:4},
+  {id:'minitin',   name:'Mini-Tin',                packs:2},
+  {id:'blister3',  name:'3er-Blister',             packs:3},
+  {id:'blister1',  name:'Einzel-Blister',          packs:1},
+  {id:'single',    name:'Einzelner Booster',       packs:1},
+  {id:'other',     name:'Sonstiges',               packs:1},
+];
+const typeName = id => (TYPES.find(t=>t.id===id)||{name:id}).name;
+const typePacks = id => (TYPES.find(t=>t.id===id)||{packs:1}).packs;
+const KEY = 'pkmn-booster-tracker-v1';
+const eur = new Intl.NumberFormat('de-DE',{style:'currency',currency:'EUR'});
+const $ = s => document.querySelector(s);
+const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = v => { const n = parseFloat(String(v??'').trim().replace(/\./g, m=>m).replace(',', '.')); return isFinite(n)?n:NaN; };
+const uid = () => Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const today = () => { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+const fmtDate = d => d ? d.split('-').reverse().join('.') : '';
+
+let db = {purchases:[], targets:[]};
+let storageOk = true;
+function load(){
+  try{ const raw = localStorage.getItem(KEY); if(raw){ const d = JSON.parse(raw); db.purchases=d.purchases||[]; db.targets=d.targets||[]; } }
+  catch(e){ storageOk = false; }
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(db)); }
+  catch(e){ storageOk = false; $('#storageWarn').classList.remove('hidden'); }
+}
+
+/* ---------- Bewertung ---------- */
+function findTarget(set, type){
+  const s = (set||'').trim().toLowerCase();
+  return db.targets.find(t => t.type===type && (t.set||'').trim().toLowerCase()===s && s)
+      || db.targets.find(t => t.type===type && !(t.set||'').trim());
+}
+function rate(perPack, set, type){
+  const t = findTarget(set, type);
+  if(!t || !isFinite(perPack)) return {cls:'b-none', label:'Kein Zielpreis', target:null};
+  const tp = t.price / typePacks(t.type) ;
+  const tgtPerPack = t.packs ? t.price/t.packs : tp;
+  const r = perPack / tgtPerPack;
+  const diff = (r-1)*100;
+  if(r <= 1.0001) return {cls:'b-good', label:'Guter Preis', target:tgtPerPack, diff};
+  if(r <= 1.15)  return {cls:'b-ok',   label:'OK', target:tgtPerPack, diff};
+  return {cls:'b-bad', label:'Teuer', target:tgtPerPack, diff};
+}
+function rateHtml(r){
+  let extra = '';
+  if(r.target!=null){
+    const d = r.diff;
+    extra = ` <span class="muted" style="font-size:13px">Ziel ${eur.format(r.target)}/Booster${Math.abs(d)>=0.5?` · ${d>0?'+':''}${d.toFixed(0)} %`:''}</span>`;
+  }
+  return `<span class="badge ${r.cls}">${r.label}</span>${extra}`;
+}
+
+/* ---------- Selects / Datalists ---------- */
+function fillTypeSelect(sel){
+  sel.innerHTML = TYPES.map(t=>`<option value="${t.id}">${esc(t.name)}${t.id!=='other'?` · ${t.packs}`:''}</option>`).join('');
+}
+['#f-type','#c-type','#t-type'].forEach(s=>fillTypeSelect($(s)));
+function refreshLists(){
+  const sets = [...new Set([...db.purchases.map(p=>p.set), ...db.targets.map(t=>t.set)].filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'));
+  const shops = [...new Set(db.purchases.map(p=>p.shop).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'de'));
+  $('#setList').innerHTML = sets.map(s=>`<option value="${esc(s)}">`).join('');
+  $('#shopList').innerHTML = shops.map(s=>`<option value="${esc(s)}">`).join('');
+}
+
+/* ---------- Tabs ---------- */
+$('#nav').addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('on', x===b));
+  document.querySelectorAll('main > section').forEach(s=>s.classList.toggle('hidden', s.id!=='tab-'+b.dataset.tab));
+  if(b.dataset.tab==='stats') renderStats();
+  if(b.dataset.tab==='tipps') renderTips();
+  window.scrollTo(0,0);
+});
+
+/* ---------- Käufe ---------- */
+function resetBuyForm(){
+  $('#f-id').value=''; $('#f-date').value=today(); $('#f-set').value=''; $('#f-type').value='display';
+  $('#f-packs').value=typePacks('display'); $('#f-price').value=''; $('#f-qty').value='1'; $('#f-ed').value=''; $('#f-shop').value=''; $('#f-notes').value='';
+  $('#formTitle').textContent='Neuer Kauf'; $('#saveBtn').textContent='Kauf speichern'; $('#cancelEdit').classList.add('hidden');
+  buyPreview();
+}
+$('#f-type').addEventListener('change', ()=>{ $('#f-packs').value = typePacks($('#f-type').value); buyPreview(); });
+['#f-packs','#f-price','#f-qty','#f-set'].forEach(s=>$(s).addEventListener('input', buyPreview));
+function buyPreview(){
+  const packs = num($('#f-packs').value), price = num($('#f-price').value), qty = num($('#f-qty').value)||1;
+  const box = $('#buyPreview');
+  if(!(packs>0) || !(price>=0) || isNaN(price)){ box.innerHTML = `<span class="muted">Preis und Booster-Anzahl eingeben, dann siehst du hier den Preis pro Booster.</span>`; return; }
+  const pp = price/packs;
+  box.innerHTML = `<div><div class="muted" style="font-size:12px">Pro Booster</div><div class="big">${eur.format(pp)}</div></div>
+    <div><div class="muted" style="font-size:12px">Gesamt</div><div class="big" style="font-size:18px">${eur.format(price*qty)}</div><div class="muted" style="font-size:12px">${packs*qty} Booster</div></div>
+    <div>${rateHtml(rate(pp, $('#f-set').value, $('#f-type').value))}</div>`;
+}
+$('#buyForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const p = {
+    id: $('#f-id').value || uid(),
+    date: $('#f-date').value || today(),
+    set: $('#f-set').value.trim(),
+    type: $('#f-type').value,
+    packs: Math.max(1, Math.round(num($('#f-packs').value))||1),
+    price: num($('#f-price').value),
+    qty: Math.max(1, Math.round(num($('#f-qty').value))||1),
+    edition: $('#f-ed').value.trim(),
+    shop: $('#f-shop').value.trim(),
+    notes: $('#f-notes').value.trim(),
+  };
+  if(isNaN(p.price)){ $('#f-price').focus(); return; }
+  const i = db.purchases.findIndex(x=>x.id===p.id);
+  if(i>=0) db.purchases[i]=p; else db.purchases.push(p);
+  save(); refreshLists(); renderBuys(); renderTargets(); resetBuyForm();
+});
+$('#cancelEdit').addEventListener('click', resetBuyForm);
+$('#search').addEventListener('input', renderBuys);
+function renderBuys(){
+  const q = $('#search').value.trim().toLowerCase();
+  const list = db.purchases
+    .filter(p=>!q || [p.set,p.edition,p.shop,p.notes,typeName(p.type)].join(' ').toLowerCase().includes(q))
+    .sort((a,b)=> (b.date||'').localeCompare(a.date||''));
+  if(!list.length){ $('#buyTable').innerHTML = `<tr><td class="empty">${db.purchases.length?'Nichts gefunden.':'Noch keine Käufe. Trag oben deinen ersten ein.'}</td></tr>`; return; }
+  $('#buyTable').innerHTML = `<thead><tr><th>Datum</th><th>Produkt</th><th class="num">Preis</th><th class="num">/Booster</th><th>Bewertung</th><th></th></tr></thead><tbody>`+
+  list.map(p=>{
+    const pp = p.price/p.packs;
+    const r = rate(pp, p.set, p.type);
+    return `<tr>
+      <td>${fmtDate(p.date)}</td>
+      <td><strong>${esc(p.set)}</strong><br><span class="muted">${esc(typeName(p.type))}${p.edition?` · ${esc(p.edition)}`:''}${p.qty>1?` × ${p.qty}`:''} · ${p.packs} Booster${p.shop?` · ${esc(p.shop)}`:''}</span>${p.notes?`<br><span class="muted" style="font-size:13px">${esc(p.notes)}</span>`:''}</td>
+      <td class="num">${eur.format(p.price*p.qty)}${p.qty>1?`<br><span class="muted" style="font-size:12px">${eur.format(p.price)}/Stk.</span>`:''}</td>
+      <td class="num"><strong>${eur.format(pp)}</strong></td>
+      <td><span class="badge ${r.cls}">${r.label}</span></td>
+      <td class="num"><button class="btn small ghost" data-edit="${p.id}">Bearbeiten</button><button class="btn small ghost" data-del="${p.id}">✕</button></td>
+    </tr>`;
+  }).join('')+`</tbody>`;
+}
+$('#buyTable').addEventListener('click', e=>{
+  const ed = e.target.closest('[data-edit]'), del = e.target.closest('[data-del]');
+  if(ed){
+    const p = db.purchases.find(x=>x.id===ed.dataset.edit); if(!p) return;
+    $('#f-id').value=p.id; $('#f-date').value=p.date; $('#f-set').value=p.set; $('#f-type').value=p.type;
+    $('#f-packs').value=p.packs; $('#f-price').value=String(p.price).replace('.',','); $('#f-qty').value=p.qty;
+    $('#f-ed').value=p.edition||''; $('#f-shop').value=p.shop||''; $('#f-notes').value=p.notes||'';
+    $('#formTitle').textContent='Kauf bearbeiten'; $('#saveBtn').textContent='Änderungen speichern'; $('#cancelEdit').classList.remove('hidden');
+    buyPreview(); window.scrollTo({top:0,behavior:'smooth'});
+  }
+  if(del){
+    const p = db.purchases.find(x=>x.id===del.dataset.del);
+    if(p && confirm(`Kauf „${p.set} – ${typeName(p.type)}“ löschen?`)){
+      db.purchases = db.purchases.filter(x=>x.id!==p.id); save(); renderBuys();
+    }
+  }
+});
+
+/* ---------- Rechner ---------- */
+$('#c-type').addEventListener('change', ()=>{ $('#c-packs').value=typePacks($('#c-type').value); calcPreview(); });
+['#c-packs','#c-price','#c-set'].forEach(s=>$(s).addEventListener('input', calcPreview));
+function calcPreview(){
+  const packs = num($('#c-packs').value), price = num($('#c-price').value);
+  const box = $('#calcPreview');
+  const t = findTarget($('#c-set').value, $('#c-type').value);
+  const tInfo = t ? `<div class="muted" style="font-size:13px">Dein guter Preis: ${eur.format(t.price)} fürs Produkt</div>` : '';
+  if(!(packs>0) || isNaN(price)){ box.innerHTML = `<span class="muted">Preis eingeben …</span>${tInfo}`; return; }
+  box.innerHTML = `<div><div class="muted" style="font-size:12px">Pro Booster</div><div class="big">${eur.format(price/packs)}</div></div>
+    <div>${rateHtml(rate(price/packs, $('#c-set').value, $('#c-type').value))}${tInfo}</div>`;
+}
+$('#calcToBuy').addEventListener('click', ()=>{
+  resetBuyForm();
+  $('#f-set').value=$('#c-set').value; $('#f-type').value=$('#c-type').value; $('#f-packs').value=$('#c-packs').value; $('#f-price').value=$('#c-price').value;
+  buyPreview(); document.querySelector('[data-tab=kaeufe]').click();
+});
+$('#calcToTarget').addEventListener('click', ()=>{
+  resetTargetForm();
+  $('#t-set').value=$('#c-set').value; $('#t-type').value=$('#c-type').value; $('#t-price').value=$('#c-price').value;
+  targetPreview(); document.querySelector('[data-tab=ziele]').click();
+});
+
+/* ---------- Gute Preise ---------- */
+function resetTargetForm(){
+  $('#t-id').value=''; $('#t-set').value=''; $('#t-type').value='display'; $('#t-price').value=''; $('#t-notes').value='';
+  $('#tSave').textContent='Speichern'; $('#tCancel').classList.add('hidden'); targetPreview();
+}
+['#t-price','#t-type'].forEach(s=>$(s).addEventListener('input', targetPreview));
+$('#t-type').addEventListener('change', targetPreview);
+function targetPreview(){
+  const price = num($('#t-price').value), packs = typePacks($('#t-type').value);
+  $('#targetPreview').innerHTML = isNaN(price)
+    ? `<span class="muted">Preis eingeben, dann siehst du den Zielpreis pro Booster.</span>`
+    : `<div><div class="muted" style="font-size:12px">Entspricht pro Booster</div><div class="big">${eur.format(price/packs)}</div></div><span class="muted">bei ${packs} Booster</span>`;
+}
+$('#targetForm').addEventListener('submit', e=>{
+  e.preventDefault();
+  const t = { id:$('#t-id').value||uid(), set:$('#t-set').value.trim(), type:$('#t-type').value, price:num($('#t-price').value), packs:typePacks($('#t-type').value), notes:$('#t-notes').value.trim() };
+  if(isNaN(t.price)){ $('#t-price').focus(); return; }
+  // gleicher Set+Typ → überschreiben
+  const dup = db.targets.findIndex(x=>x.id!==t.id && x.type===t.type && (x.set||'').toLowerCase()===t.set.toLowerCase());
+  if(dup>=0) db.targets.splice(dup,1);
+  const i = db.targets.findIndex(x=>x.id===t.id);
+  if(i>=0) db.targets[i]=t; else db.targets.push(t);
+  save(); refreshLists(); renderTargets(); renderBuys(); resetTargetForm();
+});
+$('#tCancel').addEventListener('click', resetTargetForm);
+function renderTargets(){
+  const list = [...db.targets].sort((a,b)=> (a.set||'').localeCompare(b.set||'','de') || typeName(a.type).localeCompare(typeName(b.type),'de'));
+  if(!list.length){ $('#targetTable').innerHTML = `<tr><td class="empty">Noch keine guten Preise. Trag z. B. ein, was ein Display für dich wert ist.</td></tr>`; return; }
+  $('#targetTable').innerHTML = `<thead><tr><th>Set</th><th>Typ</th><th class="num">Guter Preis</th><th class="num">/Booster</th><th></th></tr></thead><tbody>`+
+  list.map(t=>{
+    const packs = t.packs || typePacks(t.type);
+    return `<tr><td>${t.set?`<strong>${esc(t.set)}</strong>`:'<span class="muted">Alle Sets</span>'}${t.notes?`<br><span class="muted" style="font-size:13px">${esc(t.notes)}</span>`:''}</td>
+      <td>${esc(typeName(t.type))}</td><td class="num">${eur.format(t.price)}</td><td class="num"><strong>${eur.format(t.price/packs)}</strong></td>
+      <td class="num"><button class="btn small ghost" data-tedit="${t.id}">Bearbeiten</button><button class="btn small ghost" data-tdel="${t.id}">✕</button></td></tr>`;
+  }).join('')+`</tbody>`;
+}
+$('#targetTable').addEventListener('click', e=>{
+  const ed = e.target.closest('[data-tedit]'), del = e.target.closest('[data-tdel]');
+  if(ed){
+    const t = db.targets.find(x=>x.id===ed.dataset.tedit); if(!t) return;
+    $('#t-id').value=t.id; $('#t-set').value=t.set||''; $('#t-type').value=t.type; $('#t-price').value=String(t.price).replace('.',','); $('#t-notes').value=t.notes||'';
+    $('#tSave').textContent='Änderungen speichern'; $('#tCancel').classList.remove('hidden'); targetPreview(); window.scrollTo({top:0,behavior:'smooth'});
+  }
+  if(del && confirm('Diesen guten Preis löschen?')){
+    db.targets = db.targets.filter(x=>x.id!==del.dataset.tdel); save(); renderTargets(); renderBuys();
+  }
+});
+
+/* ---------- Marktpreise ---------- */
+// price = guter Preis (Referenz), market = aktueller Marktpreis falls abweichend
+let MARKET_STAND = '18.12.2026';
+let MARKET = [
+  {set:'Delta-Herrschaft', type:'display', packs:36, price:165.99, market:null, note:'Pokémon Center DE. Deal gesehen: 145,48 €', date:'Nov 2026'},
+  {set:'Delta-Herrschaft', type:'bundle', packs:6, price:27.99, market:29.94, note:'Pokémon Center DE; Amazon 29,94 €', date:'Dez 2026'},
+  {set:'Delta-Herrschaft', type:'etb', packs:11, price:61.99, market:null, note:'Pokémon-Center-Version mit 11 Boostern', date:'Okt 2026'},
+  {set:'Dunkelnacht', type:'etb', packs:9, price:52.99, market:null, note:'Deal-Preis Amazon', date:'2026'},
+  {set:'Erhabene Helden', type:'etb', packs:9, price:52.99, market:null, note:'Deal-Preis', date:'2026'},
+  {set:'30 Jahre Jubiläum', type:'etb', packs:9, price:54.99, market:189.90, note:'UVP 54,99 €, Markt (Geizhals) ab 189,90 €', date:'Sep 2026'},
+  {set:'Mega-Entwicklung', type:'display', packs:36, price:null, market:219.90, note:'Gate to the Games, lieferbar', date:'Dez 2026'},
+  {set:'Flinke Fäuste', type:'display', packs:36, price:null, market:199.90, note:'Vorbestellung, ab 06.02.2027', date:'Dez 2026'},
+  {set:'Reisegefährten', type:'display', packs:36, price:99.99, market:199.90, note:'Tiefstpreis laut Geizhals 99,99 €; jetzt ~199,90 €', date:'Dez 2026'},
+  {set:'Stürmische Funken', type:'bundle', packs:6, price:29.94, market:null, note:'Amazon.de', date:'2026'},
+  {set:'Stürmische Funken', type:'display', packs:36, price:null, market:399.95, note:'Ausverkauftes Set, Sammlerpreis', date:'Dez 2026'},
+  {set:'Ewige Rivalen', type:'display', packs:36, price:null, market:349.90, note:'Ausverkauftes Set, Sammlerpreis', date:'Dez 2026'},
+  {set:'Stellarkrone', type:'display', packs:36, price:null, market:399.90, note:'Ausverkauftes Set, Sammlerpreis', date:'Dez 2026'},
+  {set:'Gewalten der Zeit', type:'display', packs:36, price:null, market:319.90, note:'Ausverkauftes Set, Sammlerpreis', date:'Dez 2026'},
+  {set:'Paradoxrift', type:'display', packs:36, price:null, market:299.90, note:'Ausverkauftes Set, Sammlerpreis', date:'Dez 2026'},
+];
+const SHOPS = [
+  {name:'Geizhals', url:q=>`https://geizhals.de/?fs=${encodeURIComponent('Pokemon '+q)}`},
+  {name:'idealo', url:q=>`https://www.idealo.de/preisvergleich/MainSearchProductCategory.html?q=${encodeURIComponent('Pokemon '+q)}`},
+  {name:'Cardmarket', url:q=>`https://www.cardmarket.com/de/Pokemon/Products/Search?searchString=${encodeURIComponent(q)}`},
+  {name:'Pokémon Center DE', url:q=>`https://www.pokemoncenter.com/de-de/search/${encodeURIComponent(q)}`},
+  {name:'Amazon.de', url:q=>`https://www.amazon.de/s?k=${encodeURIComponent('Pokemon '+q+' deutsch')}`},
+  {name:'mydealz', url:q=>`https://www.mydealz.de/search?q=${encodeURIComponent('Pokemon '+q)}`},
+];
+function renderShopBtns(){
+  $('#shopBtns').innerHTML = SHOPS.map((s,i)=>`<button class="btn small" data-shop="${i}">${esc(s.name)} ↗</button>`).join('');
+}
+$('#shopBtns').addEventListener('click', e=>{
+  const b = e.target.closest('[data-shop]'); if(!b) return;
+  const q = $('#m-q').value.trim() || 'Display';
+  window.open(SHOPS[b.dataset.shop].url(q), '_blank', 'noopener');
+});
+$('#m-search').addEventListener('input', renderMarket);
+function renderMarket(){
+  const q = $('#m-search').value.trim().toLowerCase();
+  const list = MARKET.filter(m=>!q || m.set.toLowerCase().includes(q));
+  if(!list.length){ $('#marketTable').innerHTML = `<tr><td class="empty">Nichts gefunden.</td></tr>`; return; }
+  $('#marketTable').innerHTML = `<thead><tr><th>Produkt</th><th class="num">Guter Preis</th><th class="num">Markt aktuell</th><th class="num">/Booster</th><th></th></tr></thead><tbody>`+
+  list.map((m,i)=>{
+    const ref = m.price ?? m.market;
+    const pp = ref/m.packs;
+    const cls = pp<=5 ? 'b-good' : pp<=7 ? 'b-ok' : 'b-bad';
+    const idx = MARKET.indexOf(m);
+    return `<tr>
+      <td><strong>${esc(m.set)}</strong><br><span class="muted">${esc(typeName(m.type))} · ${m.packs} Booster</span><br><span class="muted" style="font-size:12px">${esc(m.note)} · ${esc(m.date)}</span></td>
+      <td class="num">${m.price!=null?eur.format(m.price):'–'}</td>
+      <td class="num">${m.market!=null?eur.format(m.market):'–'}</td>
+      <td class="num"><span class="badge ${cls}">${eur.format(pp)}</span>${m.market!=null&&m.price!=null?`<br><span class="muted" style="font-size:12px">Markt ${eur.format(m.market/m.packs)}</span>`:''}</td>
+      <td class="num">${m.price!=null?`<button class="btn small" data-adopt="${idx}">Merken</button>`:''}<button class="btn small ghost" data-look="${idx}">Prüfen</button></td>
+    </tr>`;
+  }).join('')+`</tbody>`;
+}
+$('#marketTable').addEventListener('click', e=>{
+  const a = e.target.closest('[data-adopt]'), l = e.target.closest('[data-look]');
+  if(a){
+    const m = MARKET[a.dataset.adopt];
+    const dup = db.targets.findIndex(x=>x.type===m.type && (x.set||'').toLowerCase()===m.set.toLowerCase());
+    if(dup>=0) db.targets.splice(dup,1);
+    db.targets.push({id:uid(), set:m.set, type:m.type, price:m.price, packs:m.packs, notes:'aus Marktpreisen '+m.date});
+    save(); refreshLists(); renderTargets(); renderBuys();
+    a.textContent='✓ Gemerkt'; a.disabled=true;
+  }
+  if(l){
+    const m = MARKET[l.dataset.look];
+    $('#m-q').value = `${m.set} ${typeName(m.type).replace(/\s*\(.*\)/,'')}`;
+    $('#m-q').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+});
+
+/* ---------- Preise aktualisieren ---------- */
+const PRICE_KEY='pkmn-booster-prices-v1';
+const PRICE_URL='prices.json'; // liegt neben der App; wird regelmäßig erneuert
+function applyPrices(d, src){
+  if(!d || !Array.isArray(d.items) || !d.items.length) throw new Error('leer');
+  const items = d.items.filter(m=>m && m.set && m.type && m.packs>0 && (m.price!=null || m.market!=null));
+  if(!items.length) throw new Error('leer');
+  MARKET = items; MARKET_STAND = d.stand || MARKET_STAND;
+  $('#m-stand').textContent = MARKET_STAND;
+  renderMarket(); if(typeof renderTips==='function' && $('#tipsGood')) try{renderTips();}catch(e){}
+  if(src!=='cache'){ try{ localStorage.setItem(PRICE_KEY, JSON.stringify(d)); }catch(e){} }
+}
+function marketMsg(t){ const m=$('#m-msg'); m.textContent=t; m.classList.remove('hidden'); }
+try{ const c = localStorage.getItem(PRICE_KEY); if(c) applyPrices(JSON.parse(c),'cache'); }catch(e){}
+async function updatePrices(silent){
+  if(location.protocol==='file:'){ if(!silent) marketMsg('Automatisch aktualisieren geht nur in der installierten App (über deinen Link). Alternativ: „Preisdatei laden“.'); return; }
+  if(!silent){ $('#m-update').disabled=true; marketMsg('Lade aktuelle Preise …'); }
+  try{
+    const r = await fetch(PRICE_URL+'?t='+Date.now(), {cache:'no-store'});
+    if(!r.ok) throw new Error(r.status);
+    const d = await r.json(); const before = MARKET_STAND;
+    applyPrices(d,'net');
+    if(!silent) marketMsg(MARKET_STAND===before ? `Schon aktuell (Stand ${MARKET_STAND}).` : `Neue Preise geladen: Stand ${MARKET_STAND}.`);
+  }catch(e){ if(!silent) marketMsg('Keine Verbindung. Du siehst die zuletzt gespeicherten Preise (Stand '+MARKET_STAND+').'); }
+  finally{ $('#m-update').disabled=false; }
+}
+$('#m-update').addEventListener('click', ()=>updatePrices(false));
+$('#m-file').addEventListener('change', e=>{
+  const f=e.target.files[0]; if(!f) return; const rd=new FileReader();
+  rd.onload=()=>{ try{ applyPrices(JSON.parse(rd.result),'file'); marketMsg(`Preisdatei geladen: Stand ${MARKET_STAND}.`); }catch(err){ marketMsg('Das ist keine gültige Preisdatei.'); } e.target.value=''; };
+  rd.readAsText(f);
+});
+if(navigator.onLine) updatePrices(true);
+
+/* ---------- Tipps ---------- */
+function renderTips(){
+  document.querySelectorAll('.t-stand').forEach(e=>e.textContent=MARKET_STAND);
+  const rows = MARKET.map((m,idx)=>{ const now = m.market ?? m.price; return {...m, idx, now, pp: now/m.packs}; })
+    .filter(m=>isFinite(m.pp)).sort((a,b)=>a.pp-b.pp);
+  const tier = (min,max)=>rows.filter(r=>r.pp>min && r.pp<=max);
+  const html = (list, cls, empty) => list.length ? list.map((r,i)=>{
+    const t = findTarget(r.set, r.type);
+    const tgt = t ? (t.packs ? t.price/t.packs : t.price/typePacks(t.type)) : null;
+    const mine = tgt!=null ? (r.pp<=tgt+0.001 ? `<span class="badge b-good">Unter deinem Zielpreis</span>` : `<span class="badge b-none">Über deinem Ziel (${eur.format(tgt)})</span>`) : '';
+    return `<div class="tip"><div class="rank">${i+1}</div><div class="body">
+      <strong>${esc(r.set)}</strong> <span class="muted">· ${esc(typeName(r.type))}</span><br>
+      <span class="muted" style="font-size:13px">${eur.format(r.now)} für ${r.packs} Booster · ${esc(r.note)}</span>
+      <div class="row" style="margin-top:6px">${mine}<button class="btn small" data-tlook="${r.idx}">Preise prüfen ↗</button>${!t?`<button class="btn small ghost" data-tadopt="${r.idx}">Als Ziel merken</button>`:''}</div>
+      </div><div class="pp"><span class="badge ${cls}" style="font-size:15px">${eur.format(r.pp)}</span><div class="muted" style="font-size:11px;font-weight:400;margin-top:2px">pro Booster</div></div></div>`;
+  }).join('') : `<p class="empty">${empty}</p>`;
+  $('#tipsGood').innerHTML = html(tier(0,5),'b-good','Gerade nichts unter 5 € pro Booster.');
+  $('#tipsFair').innerHTML = html(tier(5,6.5),'b-ok','Nichts in diesem Bereich.');
+  $('#tipsBad').innerHTML = html(tier(6.5,Infinity),'b-bad','Nichts überteuert. Schön!');
+}
+$('#tab-tipps').addEventListener('click', e=>{
+  const l=e.target.closest('[data-tlook]'), a=e.target.closest('[data-tadopt]');
+  if(l){ const m=MARKET[l.dataset.tlook]; window.open(SHOPS[0].url(`${m.set} ${typeName(m.type).replace(/\s*\(.*\)/,'')}`),'_blank','noopener'); }
+  if(a){ const m=MARKET[a.dataset.tadopt]; const now=m.market??m.price;
+    db.targets.push({id:uid(), set:m.set, type:m.type, price:now, packs:m.packs, notes:'aus Tipps '+MARKET_STAND});
+    save(); refreshLists(); renderTargets(); renderBuys(); renderTips(); }
+});
+
+/* ---------- Set-Katalog & Vorschläge ---------- */
+const SETS = [
+  ['Flinke Fäuste','Mega-Entwicklung · Feb 2027'],['Wundervolle Gewässer','Mini-Tins · Jan 2027'],
+  ['Delta-Herrschaft','Mega-Entwicklung · Nov 2026'],['30 Jahre Jubiläum','Sonderset · Sep 2026'],
+  ['Dunkelnacht','Mega-Entwicklung · Jul 2026'],['Wachsendes Chaos','Mega-Entwicklung · Mai 2026'],
+  ['Optimale Ordnung','Mega-Entwicklung · Mär 2026'],['Erhabene Helden','Mega-Entwicklung · 2026'],
+  ['Pokémon Day 2026 Kollektion','Kollektion · Jan 2026'],
+  ['Fatale Flammen','Mega-Entwicklung · Nov 2025'],['Mega-Entwicklung','Mega-Entwicklung · Okt 2025'],
+  ['Schwarze Blitze','Karmesin & Purpur · Jul 2025'],['Weiße Flamme','Karmesin & Purpur · Jul 2025'],
+  ['Ewige Rivalen','Karmesin & Purpur · Mai 2025'],['Reisegefährten','Karmesin & Purpur · Mär 2025'],
+  ['Prismatische Entwicklungen','Karmesin & Purpur · Jan 2025'],['Stürmische Funken','Karmesin & Purpur · Nov 2024'],
+  ['Stellarkrone','Karmesin & Purpur · Sep 2024'],['Nebel der Sagen','Karmesin & Purpur · Aug 2024'],
+  ['Maskerade im Zwielicht','Karmesin & Purpur · Mai 2024'],['Gewalten der Zeit','Karmesin & Purpur · Mär 2024'],
+  ['Paldeas Schicksale','Karmesin & Purpur · Jan 2024'],['Paradoxrift','Karmesin & Purpur · Nov 2023'],
+  ['151','Karmesin & Purpur · Sep 2023'],['Obsidianflammen','Karmesin & Purpur · Aug 2023'],
+  ['Entwicklungen in Paldea','Karmesin & Purpur · Jun 2023'],['Karmesin & Purpur','Grundset · Mär 2023'],
+  ['Zenit der Könige','Schwert & Schild · Jan 2023'],['Silberne Sturmwinde','Schwert & Schild · Nov 2022'],
+  ['Verlorener Ursprung','Schwert & Schild · Sep 2022'],['Pokémon GO','Schwert & Schild · Jul 2022'],
+  ['Astralglanz','Schwert & Schild · Mai 2022'],['Strahlende Sterne','Schwert & Schild · Feb 2022'],
+  ['Fusionsangriff','Schwert & Schild · Nov 2021'],['Celebrations (25 Jahre)','Jubiläum · Okt 2021'],
+  ['Drachenwandel','Schwert & Schild · Aug 2021'],['Schaurige Herrschaft','Schwert & Schild · Jun 2021'],
+  ['Kampfstile','Schwert & Schild · Mär 2021'],['Glänzendes Schicksal','Schwert & Schild · Feb 2021'],
+  ['Farbenschock','Schwert & Schild · Nov 2020'],['Weg des Champs','Schwert & Schild · Sep 2020'],
+];
+const EDITIONS = ['Deutsch','Englisch','Japanisch','Koreanisch','Chinesisch','Pokémon Center Edition','Enhanced Display','Erstauflage','Vorbestellung','Gebraucht / geöffnet'];
+function acSource(kind){
+  if(kind==='eds'){
+    const own = db.purchases.map(p=>p.edition).filter(Boolean);
+    return [...new Set([...EDITIONS, ...own])].map(n=>[n,'']);
+  }
+  const known = new Set(SETS.map(x=>x[0].toLowerCase()));
+  const own = [...new Set([...db.purchases.map(p=>p.set), ...db.targets.map(t=>t.set), ...MARKET.map(m=>m.set)].filter(Boolean))]
+    .filter(n=>!known.has(n.toLowerCase())).map(n=>[n,'eigener Eintrag']);
+  return [...SETS, ...own];
+}
+const norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[-&·]/g,' ').replace(/\s+/g,' ').trim();
+function setupAC(input){
+  const wrap = document.createElement('div'); wrap.className='ac';
+  input.parentNode.insertBefore(wrap, input); wrap.appendChild(input);
+  const list = document.createElement('div'); list.className='ac-list'; wrap.appendChild(list);
+  let items=[], act=-1;
+  const close=()=>{list.classList.remove('open'); act=-1;};
+  function show(){
+    const q = norm(input.value);
+    const src = acSource(input.dataset.ac);
+    items = src.map(([n,sub])=>{
+      const nn = norm(n); if(!q) return {n,sub,score:0};
+      const words = q.split(' ');
+      if(!words.every(w=>nn.includes(w))) return null;
+      return {n,sub,score: nn.startsWith(q)?0 : nn.split(' ').some(w=>w.startsWith(words[0]))?1:2};
+    }).filter(Boolean).sort((a,b)=>a.score-b.score).slice(0,12);
+    if(!items.length || (items.length===1 && norm(items[0].n)===q)){ close(); return; }
+    const first = q.split(' ')[0];
+    list.innerHTML = items.map((it,i)=>{
+      let label = esc(it.n);
+      if(first){ const k = norm(it.n).indexOf(first); if(k>=0 && it.n.length===norm(it.n).length) label = esc(it.n.slice(0,k))+'<mark>'+esc(it.n.slice(k,k+first.length))+'</mark>'+esc(it.n.slice(k+first.length)); }
+      return `<div class="ac-item${i===act?' act':''}" data-i="${i}">${label}${it.sub?`<small>${esc(it.sub)}</small>`:''}</div>`;
+    }).join('');
+    list.classList.add('open');
+  }
+  function pick(i){ input.value = items[i].n; close(); input.dispatchEvent(new Event('input',{bubbles:true})); close(); }
+  input.addEventListener('input', e=>{ if(e.isTrusted) show(); });
+  input.addEventListener('focus', show);
+  input.addEventListener('blur', ()=>setTimeout(close,150));
+  input.addEventListener('keydown', e=>{
+    if(!list.classList.contains('open')) return;
+    if(e.key==='ArrowDown'){act=Math.min(act+1,items.length-1);show();e.preventDefault();}
+    else if(e.key==='ArrowUp'){act=Math.max(act-1,0);show();e.preventDefault();}
+    else if(e.key==='Enter' && act>=0){pick(act);e.preventDefault();}
+    else if(e.key==='Escape') close();
+  });
+  list.addEventListener('mousedown', e=>{ const it=e.target.closest('.ac-item'); if(it){ e.preventDefault(); pick(+it.dataset.i); } });
+}
+document.querySelectorAll('[data-ac]').forEach(i=>{ i.setAttribute('autocomplete','off'); setupAC(i); });
+
+/* ---------- Statistik ---------- */
+function group(keyFn){
+  const m = new Map();
+  db.purchases.forEach(p=>{
+    const k = keyFn(p); const g = m.get(k)||{spent:0,packs:0,items:0};
+    g.spent += p.price*p.qty; g.packs += p.packs*p.qty; g.items += p.qty; m.set(k,g);
+  });
+  return [...m.entries()].sort((a,b)=>b[1].spent-a[1].spent);
+}
+function renderStats(){
+  const spent = db.purchases.reduce((s,p)=>s+p.price*p.qty,0);
+  const packs = db.purchases.reduce((s,p)=>s+p.packs*p.qty,0);
+  const good = db.purchases.filter(p=>rate(p.price/p.packs,p.set,p.type).cls==='b-good').length;
+  const rated = db.purchases.filter(p=>rate(p.price/p.packs,p.set,p.type).cls!=='b-none').length;
+  $('#kpis').innerHTML = `
+    <div class="kpi"><div class="muted">Ausgegeben</div><div class="v">${eur.format(spent)}</div></div>
+    <div class="kpi"><div class="muted">Booster gesamt</div><div class="v">${packs}</div></div>
+    <div class="kpi"><div class="muted">Ø pro Booster</div><div class="v">${packs?eur.format(spent/packs):'–'}</div></div>
+    <div class="kpi"><div class="muted">Gute Deals</div><div class="v">${rated?`${good} / ${rated}`:'–'}</div></div>`;
+  const tbl = (rows, label) => rows.length
+    ? `<thead><tr><th>${label}</th><th class="num">Ausgegeben</th><th class="num">Booster</th><th class="num">Ø/Booster</th></tr></thead><tbody>`+
+      rows.map(([k,g])=>`<tr><td>${esc(k)}</td><td class="num">${eur.format(g.spent)}</td><td class="num">${g.packs}</td><td class="num"><strong>${eur.format(g.spent/g.packs)}</strong></td></tr>`).join('')+`</tbody>`
+    : `<tr><td class="empty">Noch keine Daten.</td></tr>`;
+  $('#bySet').innerHTML = tbl(group(p=>p.set||'Ohne Set'),'Set');
+  $('#byType').innerHTML = tbl(group(p=>typeName(p.type)),'Typ');
+}
+
+/* ---------- Backup ---------- */
+function download(name, text, type){
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([text],{type})); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500);
+}
+$('#exportJson').addEventListener('click', ()=> download(`booster-tracker-backup-${today()}.json`, JSON.stringify(db,null,2), 'application/json'));
+$('#exportCsv').addEventListener('click', ()=>{
+  const q = v => `"${String(v??'').replace(/"/g,'""')}"`;
+  const de = n => String(Math.round(n*100)/100).replace('.',',');
+  const rows = [['Datum','Set','Edition','Typ','Booster pro Stück','Preis pro Stück','Anzahl','Gesamt','Preis pro Booster','Bewertung','Shop','Notiz']]
+    .concat(db.purchases.map(p=>[p.date,p.set,p.edition||'',typeName(p.type),p.packs,de(p.price),p.qty,de(p.price*p.qty),de(p.price/p.packs),rate(p.price/p.packs,p.set,p.type).label,p.shop,p.notes]));
+  download(`booster-kaeufe-${today()}.csv`, '\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n'), 'text/csv');
+});
+$('#importJson').addEventListener('change', e=>{
+  const f = e.target.files[0]; if(!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    try{
+      const d = JSON.parse(rd.result);
+      if(!Array.isArray(d.purchases)) throw 0;
+      if(confirm(`Backup mit ${d.purchases.length} Käufen und ${(d.targets||[]).length} guten Preisen laden? Deine aktuellen Daten werden ersetzt.`)){
+        db = {purchases:d.purchases, targets:d.targets||[]}; save(); refreshLists(); renderBuys(); renderTargets(); alert('Backup geladen.');
+      }
+    }catch(err){ alert('Diese Datei ist kein gültiges Backup.'); }
+    e.target.value='';
+  };
+  rd.readAsText(f);
+});
+
+/* ---------- Start ---------- */
+load();
+if(!storageOk) $('#storageWarn').classList.remove('hidden');
+refreshLists(); resetBuyForm(); resetTargetForm();
+$('#c-type').value='display'; $('#c-packs').value=typePacks('display'); calcPreview();
+renderBuys(); renderTargets(); renderMarket(); renderShopBtns();
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+</script>
+</body>
+</html>
