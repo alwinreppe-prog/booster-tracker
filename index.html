@@ -187,6 +187,12 @@ small.hint{color:var(--muted);font-size:12px;font-weight:400}
 <!-- TIPPS -->
 <section id="tab-tipps" class="hidden">
   <div class="card">
+    <h2>Mögliche Wertsteigerung</h2>
+    <p class="muted" style="margin-top:-4px">Sets, denen Sammler gerade Potenzial zutrauen, z. B. wegen begehrter Karten, kleiner Auflage oder weil es kaum Einzelbooster gibt. Stand <span class="t-stand"></span>.</p>
+    <div id="tipsValue"></div>
+    <p class="muted" style="font-size:12px;margin:10px 0 0">Keine Anlageberatung. Das sind Einschätzungen aus Sammler-Quellen, keine Garantie. Preise können auch fallen, z. B. bei Nachdrucken. Kauf nur, was du auch behalten würdest.</p>
+  </div>
+  <div class="card">
     <h2>Gerade guter Preis</h2>
     <p class="muted" style="margin-top:-4px">Sets, die laut den letzten Marktpreisen (Stand <span class="t-stand"></span>) günstig pro Booster zu haben sind. Unter „Marktpreise“ kannst du die Preise aktualisieren.</p>
     <div id="tipsGood"></div>
@@ -498,6 +504,47 @@ $('#targetTable').addEventListener('click', e=>{
 /* ---------- Marktpreise ---------- */
 // price = guter Preis (Referenz), market = aktueller Marktpreis falls abweichend
 let MARKET_STAND = '18.12.2026';
+let WATCH_INFO_DYN = null;
+const WATCH_INFO = 'Bisherige Entwicklung: Display bzw. Box seit Erscheinen, US-Marktdaten (TCGplayer, Stand April 2026). Deutsche Preise können abweichen.';
+let WATCH = [
+ {set:'Erhabene Helden',type:'etb',potenzial:'hoch',why:'Größtes Set bisher, es gab keine einzelnen Booster zu kaufen, Mega-Dragoran-ex als begehrte Karte.',bisher:'neu'},
+ {set:'Fatale Flammen',type:'display',potenzial:'hoch',why:'Kleinstes Set seit Jahren mit Mega-Glurak-X-ex und Mega-Gengar-ex. Display hat sich schnell mehr als verdoppelt.',bisher:'+125 %'},
+ {set:'Ewige Rivalen',type:'display',potenzial:'hoch',why:'Seit Erscheinen stark gestiegen, beliebte Team-Rocket-Karten, inzwischen ausverkauft.',bisher:'+223 %'},
+ {set:'Drachenwandel',type:'display',potenzial:'hoch',why:'Bestes modernes Set überhaupt (Evoli-Entwicklungen, „Moonbreon“). Einstieg allerdings sehr teuer.',bisher:'+1.725 %'},
+ {set:'Paldeas Schicksale',type:'etb',potenzial:'hoch',why:'Shiny-Sonderset, es gibt nur Boxen und keine Displays.',bisher:'+600 %'},
+ {set:'151',type:'upc',potenzial:'hoch',why:'Kanto-Nostalgie, Glurak und Mew; die Ultra-Premium-Kollektion ist sehr gefragt.',bisher:'+358 %'},
+ {set:'Fusionsangriff',type:'display',potenzial:'hoch',why:'Viele beliebte Alternate Arts, z. B. Gengar und Espeon.',bisher:'+511 %'},
+ {set:'Celebrations (25 Jahre)',type:'etb',potenzial:'hoch',why:'Jubiläumsset mit klassischen Karten-Nachdrucken.',bisher:'+438 %'},
+ {set:'Zenit der Könige',type:'etb',potenzial:'hoch',why:'Sonderset zum Abschluss von Schwert & Schild, sehr beliebte Galerie-Karten.',bisher:'+312 %'},
+ {set:'Schwarze Blitze',type:'etb',potenzial:'hoch',why:'Sehr hohe Nachfrage seit Erscheinen, nur als Sonderset erhältlich.',bisher:'+133 %'},
+ {set:'Verlorener Ursprung',type:'display',potenzial:'mittel',why:'Starke Entwicklung, Giratina-Alternate-Art als Zugpferd.',bisher:'+358 %'},
+ {set:'Strahlende Sterne',type:'display',potenzial:'mittel',why:'Solide gestiegen, Glurak-V-Alternate-Art.',bisher:'+310 %'},
+ {set:'Schaurige Herrschaft',type:'display',potenzial:'mittel',why:'Gute Entwicklung, ältere Displays werden knapper.',bisher:'+276 %'},
+ {set:'Schwert & Schild',type:'display',potenzial:'mittel',why:'Grundset der Serie, langsam knapper.',bisher:'+305 %'},
+ {set:'Silberne Sturmwinde',type:'display',potenzial:'mittel',why:'Lugia-Alternate-Art, stetig gestiegen.',bisher:'+228 %'},
+ {set:'Entwicklungen in Paldea',type:'display',potenzial:'mittel',why:'Bestes reguläres Karmesin-&-Purpur-Set bisher.',bisher:'+184 %'},
+ {set:'Astralglanz',type:'display',potenzial:'mittel',why:'Solide, aber ohne großes Zugpferd.',bisher:'+173 %'},
+ {set:'Glänzendes Schicksal',type:'etb',potenzial:'mittel',why:'Shiny-Sonderset, eher langsamer Anstieg.',bisher:'+149 %'},
+ {set:'Prismatische Entwicklungen',type:'etb',potenzial:'mittel',why:'Evoli-Sonderset, wurde aber stark nachgedruckt.',bisher:'+138 %'},
+ {set:'30 Jahre Jubiläum',type:'etb',potenzial:'mittel',why:'Jubiläumsset, schon jetzt weit über UVP. Ein Einstieg ist teuer, Nachdrucke sind möglich.',bisher:'ca. +245 %'},
+ {set:'Wachsendes Chaos',type:'display',potenzial:'mittel',why:'Mega-Quajutsu-ex; die Top-Trainer-Box enthält eine exklusive Fynx-Promo.',bisher:'neu'},
+ {set:'Optimale Ordnung',type:'display',potenzial:'mittel',why:'Wird von Sammlern als Kauf zum Normalpreis empfohlen.',bisher:'neu'},
+ {set:'Obsidianflammen',type:'display',potenzial:'mittel',why:'Glurak-ex-Set, ordentlicher Anstieg.',bisher:'+116 %'},
+ {set:'Maskerade im Zwielicht',type:'display',potenzial:'mittel',why:'Ordentlicher Anstieg seit Erscheinen.',bisher:'+111 %'},
+ {set:'Clash der Rebellen',type:'display',potenzial:'gering',why:'Nur langsamer Anstieg.',bisher:'+110 %'},
+ {set:'Farbenschock',type:'display',potenzial:'gering',why:'Schwache Entwicklung, ca. 12 % pro Jahr.',bisher:'+76 %'},
+ {set:'Flammende Finsternis',type:'display',potenzial:'gering',why:'Schwache Entwicklung, ca. 11 % pro Jahr.',bisher:'+74 %'},
+ {set:'Stellarkrone',type:'display',potenzial:'gering',why:'Bisher nur mäßig gestiegen.',bisher:'+65 %'},
+ {set:'Stürmische Funken',type:'display',potenzial:'gering',why:'Bisher nur mäßig gestiegen; in Deutschland aber schon teuer.',bisher:'+65 %'},
+ {set:'Paradoxrift',type:'display',potenzial:'gering',why:'Schwache Entwicklung.',bisher:'+60 %'},
+ {set:'Gewalten der Zeit',type:'display',potenzial:'gering',why:'Schwache Entwicklung.',bisher:'+57 %'},
+ {set:'Nebel der Sagen',type:'etb',potenzial:'gering',why:'Kleines Sonderset, wenig gefragt.',bisher:'+55 %'},
+ {set:'Weiße Flamme',type:'etb',potenzial:'gering',why:'Deutlich schwächer als das Schwesterset Schwarze Blitze.',bisher:'+55 %'},
+ {set:'Pokémon GO',type:'etb',potenzial:'gering',why:'Schwache Entwicklung.',bisher:'+49 %'},
+ {set:'Kampfstile',type:'display',potenzial:'gering',why:'Schwächstes modernes Set (ca. 8 % pro Jahr).',bisher:'+45 %'},
+ {set:'Reisegefährten',type:'display',potenzial:'gering',why:'Bisher schwach, zu neu für ein klares Urteil.',bisher:'+37 %'},
+ {set:'Mega-Entwicklung',type:'display',potenzial:'gering',why:'Bisher schwach, wurde viel gedruckt.',bisher:'+37 %'},
+];
 let MARKET = [
   {set:'Delta-Herrschaft', type:'display', packs:36, price:165.99, market:null, note:'Pokémon Center DE. Deal gesehen: 145,48 €', date:'Nov 2026'},
   {set:'Delta-Herrschaft', type:'bundle', packs:6, price:27.99, market:29.94, note:'Pokémon Center DE; Amazon 29,94 €', date:'Dez 2026'},
@@ -575,7 +622,7 @@ function applyPrices(d, src){
   if(!d || !Array.isArray(d.items) || !d.items.length) throw new Error('leer');
   const items = d.items.filter(m=>m && m.set && m.type && m.packs>0 && (m.price!=null || m.market!=null));
   if(!items.length) throw new Error('leer');
-  MARKET = items; MARKET_STAND = d.stand || MARKET_STAND;
+  MARKET = items; MARKET_STAND = d.stand || MARKET_STAND; WATCH = Array.isArray(d.watch)&&d.watch.length ? d.watch : WATCH; if(d.watchInfo) WATCH_INFO_DYN = d.watchInfo;
   $('#m-stand').textContent = MARKET_STAND;
   renderMarket(); if(typeof renderTips==='function' && $('#tipsGood')) try{renderTips();}catch(e){}
   if(src!=='cache'){ try{ localStorage.setItem(PRICE_KEY, JSON.stringify(d)); }catch(e){} }
@@ -602,8 +649,39 @@ $('#m-file').addEventListener('change', e=>{
 });
 if(navigator.onLine) updatePrices(true);
 
+/* ---------- Wertentwicklung ---------- */
+const POT = {hoch:{cls:'b-good',label:'Potenzial hoch',o:0}, mittel:{cls:'b-ok',label:'Potenzial mittel',o:1}, gering:{cls:'b-none',label:'Potenzial gering',o:2}};
+function renderValueTips(){
+  const rows = WATCH.filter(w=>w && w.set && POT[w.potenzial]).map(w=>{
+    const m = MARKET.find(x=>x.set===w.set && x.type===w.type) || MARKET.find(x=>x.set===w.set);
+    const now = m ? (m.market??m.price) : null;
+    return {...w, m, now, pp: m ? now/m.packs : null};
+  });
+  const card = (r,i)=>{
+    const P = POT[r.potenzial];
+    const price = r.pp!=null ? `<span class="badge ${r.pp<=5?'b-good':r.pp<=6.5?'b-ok':'b-bad'}" style="font-size:15px">${eur.format(r.pp)}</span><div class="muted" style="font-size:11px;font-weight:400;margin-top:2px">pro Booster</div>` : '';
+    const q = `${r.set} ${typeName(r.type).replace(/\s*\(.*\)/,'')}`;
+    return `<div class="tip"><div class="rank">${i+1}</div><div class="body">
+      <strong>${esc(r.set)}</strong> <span class="muted">· ${esc(typeName(r.type))}</span>
+      <div style="margin:4px 0" class="row"><span class="badge ${P.cls}">${P.label}</span>${r.bisher?`<span class="badge b-none">${r.bisher==="neu"?"neues Set":"bisher "+esc(r.bisher)}</span>`:''}</div>
+      <span style="font-size:14px">${esc(r.why||'')}</span>
+      ${r.m?`<br><span class="muted" style="font-size:13px">Aktuell: ${eur.format(r.now)} für ${r.m.packs} Booster (${esc(typeName(r.m.type))})</span>`:''}
+      <div class="row" style="margin-top:6px"><button class="btn small" data-vq="${esc(q)}">Preise prüfen ↗</button></div>
+      </div><div class="pp">${price}</div></div>`;
+  };
+  const grp = k => rows.filter(r=>r.potenzial===k);
+  const h = grp('hoch'), mi = grp('mittel'), g = grp('gering');
+  $('#tipsValue').innerHTML = !rows.length ? '<p class="empty">Gerade keine Einschätzungen vorhanden.</p>' :
+    `<p class="muted" style="font-size:12px;margin:0 0 6px">${esc(WATCH_INFO_DYN||WATCH_INFO)}</p>
+     <h3 style="font-size:14px;margin:14px 0 0">Potenzial hoch</h3>${h.map(card).join('')}
+     <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700;font-size:14px">Potenzial mittel (${mi.length})</summary>${mi.map(card).join('')}</details>
+     <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700;font-size:14px">Eher schwach (${g.length})</summary>${g.map(card).join('')}</details>`;
+}
+$('#tipsValue').addEventListener('click', e=>{ const b=e.target.closest('[data-vq]'); if(b) window.open(SHOPS[0].url(b.dataset.vq),'_blank','noopener'); });
+
 /* ---------- Tipps ---------- */
 function renderTips(){
+  try{ renderValueTips(); }catch(e){}
   document.querySelectorAll('.t-stand').forEach(e=>e.textContent=MARKET_STAND);
   const rows = MARKET.map((m,idx)=>{ const now = m.market ?? m.price; return {...m, idx, now, pp: now/m.packs}; })
     .filter(m=>isFinite(m.pp)).sort((a,b)=>a.pp-b.pp);
@@ -653,6 +731,7 @@ const SETS = [
   ['Drachenwandel','Schwert & Schild · Aug 2021'],['Schaurige Herrschaft','Schwert & Schild · Jun 2021'],
   ['Kampfstile','Schwert & Schild · Mär 2021'],['Glänzendes Schicksal','Schwert & Schild · Feb 2021'],
   ['Farbenschock','Schwert & Schild · Nov 2020'],['Weg des Champs','Schwert & Schild · Sep 2020'],
+  ['Flammende Finsternis','Schwert & Schild · Aug 2020'],['Clash der Rebellen','Schwert & Schild · Mai 2020'],['Schwert & Schild','Grundset · Feb 2020'],
 ];
 const EDITIONS = ['Deutsch','Englisch','Japanisch','Koreanisch','Chinesisch','Pokémon Center Edition','Enhanced Display','Erstauflage','Vorbestellung','Gebraucht / geöffnet'];
 function acSource(kind){

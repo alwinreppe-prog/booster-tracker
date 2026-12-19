@@ -1,5 +1,5 @@
 {
- "stand": "18.12.2026",
+ "stand": "19.12.2026",
  "items": [
   {
    "set": "Delta-Herrschaft",
@@ -136,5 +136,267 @@
    "note": "Ausverkauftes Set, Sammlerpreis",
    "date": "Dez 2026"
   }
- ]
+ ],
+ "watch": [
+  {
+   "set": "Erhabene Helden",
+   "type": "etb",
+   "potenzial": "hoch",
+   "why": "Größtes Set bisher, es gab keine einzelnen Booster zu kaufen, Mega-Dragoran-ex als begehrte Karte.",
+   "bisher": "neu"
+  },
+  {
+   "set": "Fatale Flammen",
+   "type": "display",
+   "potenzial": "hoch",
+   "why": "Kleinstes Set seit Jahren mit Mega-Glurak-X-ex und Mega-Gengar-ex. Display hat sich schnell mehr als verdoppelt.",
+   "bisher": "+125 %"
+  },
+  {
+   "set": "Ewige Rivalen",
+   "type": "display",
+   "potenzial": "hoch",
+   "why": "Seit Erscheinen stark gestiegen, beliebte Team-Rocket-Karten, inzwischen ausverkauft.",
+   "bisher": "+223 %"
+  },
+  {
+   "set": "Drachenwandel",
+   "type": "display",
+   "potenzial": "hoch",
+   "why": "Bestes modernes Set überhaupt (Evoli-Entwicklungen, „Moonbreon“). Einstieg allerdings sehr teuer.",
+   "bisher": "+1.725 %"
+  },
+  {
+   "set": "Paldeas Schicksale",
+   "type": "etb",
+   "potenzial": "hoch",
+   "why": "Shiny-Sonderset, es gibt nur Boxen und keine Displays.",
+   "bisher": "+600 %"
+  },
+  {
+   "set": "151",
+   "type": "upc",
+   "potenzial": "hoch",
+   "why": "Kanto-Nostalgie, Glurak und Mew; die Ultra-Premium-Kollektion ist sehr gefragt.",
+   "bisher": "+358 %"
+  },
+  {
+   "set": "Fusionsangriff",
+   "type": "display",
+   "potenzial": "hoch",
+   "why": "Viele beliebte Alternate Arts, z. B. Gengar und Espeon.",
+   "bisher": "+511 %"
+  },
+  {
+   "set": "Celebrations (25 Jahre)",
+   "type": "etb",
+   "potenzial": "hoch",
+   "why": "Jubiläumsset mit klassischen Karten-Nachdrucken.",
+   "bisher": "+438 %"
+  },
+  {
+   "set": "Zenit der Könige",
+   "type": "etb",
+   "potenzial": "hoch",
+   "why": "Sonderset zum Abschluss von Schwert & Schild, sehr beliebte Galerie-Karten.",
+   "bisher": "+312 %"
+  },
+  {
+   "set": "Schwarze Blitze",
+   "type": "etb",
+   "potenzial": "hoch",
+   "why": "Sehr hohe Nachfrage seit Erscheinen, nur als Sonderset erhältlich.",
+   "bisher": "+133 %"
+  },
+  {
+   "set": "Verlorener Ursprung",
+   "type": "display",
+   "potenzial": "mittel",
+   "why": "Starke Entwicklung, Giratina-Alternate-Art als Zugpferd.",
+   "bisher": "+358 %"
+  },
+  {
+   "set": "Strahlende Sterne",
+   "type": "display",
+   "potenzial": "mittel",
+   "why": "Solide gestiegen, Glurak-V-Alternate-Art.",
+   "bisher": "+310 %"
+  },
+  {
+   "set": "Schaurige Herrschaft",
+   "type": "display",
+   "potenzial": "mittel",
+   "why": "Gute Entwicklung, ältere Displays werden knapper.",
+   "bisher": "+276 %"
+  },
+  {
+   "set": "Schwert & Schild",
+   "type": "display",
+   "potenzial": "mittel",
+   "why": "Grundset der Serie, langsam knapper.",
+   "bisher": "+305 %"
+  },
+  {
+   "set": "Silberne Sturmwinde",
+   "type": "display",
+   "potenzial": "mittel",
+   "why": "Lugia-Alternate-Art, stetig gestiegen.",
+   "bisher": "+228 %"
+  },
+  {
+   "set": "Entwicklungen in Paldea",
+   "type": "display",
+   "potenzial": "mittel",
+   "why": "Bestes reguläres Karmesin-&-Purpur-Set bisher.",
+   "bisher": "+184 %"
+  },
+  {
+   "set": "Astralglanz",
+   "type": "display",
+   "potenzial": "mittel",
+   "why": "Solide, aber ohne großes Zugpferd.",
+   "bisher": "+173 %"
+  },
+  {
+   "set": "Glänzendes Schicksal",
+   "type": "etb",
+   "potenzial": "mittel",
+   "why": "Shiny-Sonderset, eher langsamer Anstieg.",
+   "bisher": "+149 %"
+  },
+  {
+   "set": "Prismatische Entwicklungen",
+   "type": "etb",
+   "potenzial": "mittel",
+   "why": "Evoli-Sonderset, wurde aber stark nachgedruckt.",
+   "bisher": "+138 %"
+  },
+  {
+   "set": "30 Jahre Jubiläum",
+   "type": "etb",
+   "potenzial": "mittel",
+   "why": "Jubiläumsset, schon jetzt weit über UVP. Ein Einstieg ist teuer, Nachdrucke sind möglich.",
+   "bisher": "ca. +245 %"
+  },
+  {
+   "set": "Wachsendes Chaos",
+   "type": "display",
+   "potenzial": "mittel",
+   "why": "Mega-Quajutsu-ex; die Top-Trainer-Box enthält eine exklusive Fynx-Promo.",
+   "bisher": "neu"
+  },
+  {
+   "set": "Optimale Ordnung",
+   "type": "display",
+   "potenzial": "mittel",
+   "why": "Wird von Sammlern als Kauf zum Normalpreis empfohlen.",
+   "bisher": "neu"
+  },
+  {
+   "set": "Obsidianflammen",
+   "type": "display",
+   "potenzial": "mittel",
+   "why": "Glurak-ex-Set, ordentlicher Anstieg.",
+   "bisher": "+116 %"
+  },
+  {
+   "set": "Maskerade im Zwielicht",
+   "type": "display",
+   "potenzial": "mittel",
+   "why": "Ordentlicher Anstieg seit Erscheinen.",
+   "bisher": "+111 %"
+  },
+  {
+   "set": "Clash der Rebellen",
+   "type": "display",
+   "potenzial": "gering",
+   "why": "Nur langsamer Anstieg.",
+   "bisher": "+110 %"
+  },
+  {
+   "set": "Farbenschock",
+   "type": "display",
+   "potenzial": "gering",
+   "why": "Schwache Entwicklung, ca. 12 % pro Jahr.",
+   "bisher": "+76 %"
+  },
+  {
+   "set": "Flammende Finsternis",
+   "type": "display",
+   "potenzial": "gering",
+   "why": "Schwache Entwicklung, ca. 11 % pro Jahr.",
+   "bisher": "+74 %"
+  },
+  {
+   "set": "Stellarkrone",
+   "type": "display",
+   "potenzial": "gering",
+   "why": "Bisher nur mäßig gestiegen.",
+   "bisher": "+65 %"
+  },
+  {
+   "set": "Stürmische Funken",
+   "type": "display",
+   "potenzial": "gering",
+   "why": "Bisher nur mäßig gestiegen; in Deutschland aber schon teuer.",
+   "bisher": "+65 %"
+  },
+  {
+   "set": "Paradoxrift",
+   "type": "display",
+   "potenzial": "gering",
+   "why": "Schwache Entwicklung.",
+   "bisher": "+60 %"
+  },
+  {
+   "set": "Gewalten der Zeit",
+   "type": "display",
+   "potenzial": "gering",
+   "why": "Schwache Entwicklung.",
+   "bisher": "+57 %"
+  },
+  {
+   "set": "Nebel der Sagen",
+   "type": "etb",
+   "potenzial": "gering",
+   "why": "Kleines Sonderset, wenig gefragt.",
+   "bisher": "+55 %"
+  },
+  {
+   "set": "Weiße Flamme",
+   "type": "etb",
+   "potenzial": "gering",
+   "why": "Deutlich schwächer als das Schwesterset Schwarze Blitze.",
+   "bisher": "+55 %"
+  },
+  {
+   "set": "Pokémon GO",
+   "type": "etb",
+   "potenzial": "gering",
+   "why": "Schwache Entwicklung.",
+   "bisher": "+49 %"
+  },
+  {
+   "set": "Kampfstile",
+   "type": "display",
+   "potenzial": "gering",
+   "why": "Schwächstes modernes Set (ca. 8 % pro Jahr).",
+   "bisher": "+45 %"
+  },
+  {
+   "set": "Reisegefährten",
+   "type": "display",
+   "potenzial": "gering",
+   "why": "Bisher schwach, zu neu für ein klares Urteil.",
+   "bisher": "+37 %"
+  },
+  {
+   "set": "Mega-Entwicklung",
+   "type": "display",
+   "potenzial": "gering",
+   "why": "Bisher schwach, wurde viel gedruckt.",
+   "bisher": "+37 %"
+  }
+ ],
+ "watchInfo": "Bisherige Entwicklung: Display bzw. Box seit Erscheinen, US-Marktdaten (TCGplayer, Stand April 2026). Deutsche Preise können abweichen."
 }
