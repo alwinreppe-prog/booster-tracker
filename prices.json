@@ -1,14 +1,32 @@
 {
- "stand": "19.12.2026",
+ "stand": "25.12.2026",
  "items": [
+  {
+   "set": "Flinke Fäuste",
+   "type": "display",
+   "packs": 36,
+   "price": 154.99,
+   "market": 199.9,
+   "note": "Vorbestell-Deal laut mydealz 154,99 €; Gate to the Games 199,90 € (Vorverkauf, ab 06.02.2027)",
+   "date": "Dez 2026"
+  },
+  {
+   "set": "Flinke Fäuste",
+   "type": "bundle",
+   "packs": 6,
+   "price": 33.44,
+   "market": null,
+   "note": "Pokémon Center DE, Vorbestellung laut mydealz",
+   "date": "Dez 2026"
+  },
   {
    "set": "Delta-Herrschaft",
    "type": "display",
    "packs": 36,
    "price": 165.99,
-   "market": null,
-   "note": "Pokémon Center DE. Deal gesehen: 145,48 €",
-   "date": "Nov 2026"
+   "market": 179.9,
+   "note": "Pokémon Center DE 165,99 €; Gate to the Games 179,90 € lieferbar. Deal gesehen: 145,48 € (Kofuku)",
+   "date": "Dez 2026"
   },
   {
    "set": "Delta-Herrschaft",
@@ -16,7 +34,7 @@
    "packs": 6,
    "price": 27.99,
    "market": 29.94,
-   "note": "Pokémon Center DE; Amazon 29,94 €",
+   "note": "Pokémon Center DE (vergriffen); Amazon 29,94 € auf Einladung",
    "date": "Dez 2026"
   },
   {
@@ -30,12 +48,48 @@
   },
   {
    "set": "Dunkelnacht",
+   "type": "display",
+   "packs": 36,
+   "price": null,
+   "market": 189.9,
+   "note": "Gate to the Games, lieferbar",
+   "date": "Dez 2026"
+  },
+  {
+   "set": "Dunkelnacht",
    "type": "etb",
    "packs": 9,
    "price": 52.99,
    "market": null,
-   "note": "Deal-Preis Amazon",
+   "note": "Deal-Preis Amazon (auf Einladung)",
    "date": "2026"
+  },
+  {
+   "set": "Wachsendes Chaos",
+   "type": "display",
+   "packs": 36,
+   "price": null,
+   "market": 189.9,
+   "note": "Gate to the Games, knapper Lagerbestand",
+   "date": "Dez 2026"
+  },
+  {
+   "set": "Wachsendes Chaos",
+   "type": "etb",
+   "packs": 9,
+   "price": null,
+   "market": 64.99,
+   "note": "Alternate, sofort verfügbar",
+   "date": "Dez 2026"
+  },
+  {
+   "set": "Optimale Ordnung",
+   "type": "display",
+   "packs": 36,
+   "price": null,
+   "market": 179.0,
+   "note": "Alternate laut guenstiger.de (+5,99 € Versand); Gate to the Games 219,90 €",
+   "date": "Dez 2026"
   },
   {
    "set": "Erhabene Helden",
@@ -43,17 +97,17 @@
    "packs": 9,
    "price": 52.99,
    "market": null,
-   "note": "Deal-Preis",
+   "note": "Deal-Preis Amazon (Einladung); im Handel deutlich teurer",
    "date": "2026"
   },
   {
-   "set": "30 Jahre Jubiläum",
-   "type": "etb",
-   "packs": 9,
-   "price": 54.99,
-   "market": 189.9,
-   "note": "UVP 54,99 €, Markt (Geizhals) ab 189,90 €",
-   "date": "Sep 2026"
+   "set": "Fatale Flammen",
+   "type": "display",
+   "packs": 36,
+   "price": null,
+   "market": 299.9,
+   "note": "Gate to the Games, lieferbar",
+   "date": "Dez 2026"
   },
   {
    "set": "Mega-Entwicklung",
@@ -65,12 +119,30 @@
    "date": "Dez 2026"
   },
   {
-   "set": "Flinke Fäuste",
-   "type": "display",
-   "packs": 36,
+   "set": "Mega-Entwicklung",
+   "type": "display18",
+   "packs": 18,
    "price": null,
-   "market": 199.9,
-   "note": "Vorbestellung, ab 06.02.2027",
+   "market": 139.9,
+   "note": "Gate to the Games, zurzeit ausverkauft",
+   "date": "Dez 2026"
+  },
+  {
+   "set": "30 Jahre Jubiläum",
+   "type": "etb",
+   "packs": 9,
+   "price": 52.99,
+   "market": 142.9,
+   "note": "Amazon 52,99 € nur auf Einladung; sonst Kaufland-Marktplatz ab 142,90 €, Otto ab 185 €",
+   "date": "Dez 2026"
+  },
+  {
+   "set": "30 Jahre Jubiläum",
+   "type": "bundle",
+   "packs": 6,
+   "price": null,
+   "market": 79.89,
+   "note": "Geizhals: playox.de ab 79,89 € (Stand 23.12.)",
    "date": "Dez 2026"
   },
   {
@@ -79,25 +151,7 @@
    "packs": 36,
    "price": 99.99,
    "market": 199.9,
-   "note": "Tiefstpreis laut Geizhals 99,99 €; jetzt ~199,90 €",
-   "date": "Dez 2026"
-  },
-  {
-   "set": "Stürmische Funken",
-   "type": "bundle",
-   "packs": 6,
-   "price": 29.94,
-   "market": null,
-   "note": "Amazon.de",
-   "date": "2026"
-  },
-  {
-   "set": "Stürmische Funken",
-   "type": "display",
-   "packs": 36,
-   "price": null,
-   "market": 399.95,
-   "note": "Ausverkauftes Set, Sammlerpreis",
+   "note": "Tiefstpreis laut Geizhals 99,99 €; Gate to the Games 199,90 €",
    "date": "Dez 2026"
   },
   {
@@ -106,7 +160,16 @@
    "packs": 36,
    "price": null,
    "market": 349.9,
-   "note": "Ausverkauftes Set, Sammlerpreis",
+   "note": "Gate to the Games, lieferbar",
+   "date": "Dez 2026"
+  },
+  {
+   "set": "Stürmische Funken",
+   "type": "display",
+   "packs": 36,
+   "price": null,
+   "market": 399.95,
+   "note": "Gate to the Games, Sammlerpreis",
    "date": "Dez 2026"
   },
   {
@@ -115,7 +178,16 @@
    "packs": 36,
    "price": null,
    "market": 399.9,
-   "note": "Ausverkauftes Set, Sammlerpreis",
+   "note": "Gate to the Games, Sammlerpreis",
+   "date": "Dez 2026"
+  },
+  {
+   "set": "Maskerade im Zwielicht",
+   "type": "display",
+   "packs": 36,
+   "price": null,
+   "market": 399.9,
+   "note": "Gate to the Games, lieferbar",
    "date": "Dez 2026"
   },
   {
@@ -124,7 +196,16 @@
    "packs": 36,
    "price": null,
    "market": 319.9,
-   "note": "Ausverkauftes Set, Sammlerpreis",
+   "note": "Gate to the Games, lieferbar",
+   "date": "Dez 2026"
+  },
+  {
+   "set": "Gewalten der Zeit",
+   "type": "display18",
+   "packs": 18,
+   "price": null,
+   "market": 179.99,
+   "note": "Gate to the Games, lieferbar",
    "date": "Dez 2026"
   },
   {
@@ -133,18 +214,47 @@
    "packs": 36,
    "price": null,
    "market": 299.9,
-   "note": "Ausverkauftes Set, Sammlerpreis",
+   "note": "Gate to the Games, lieferbar",
+   "date": "Dez 2026"
+  },
+  {
+   "set": "Obsidianflammen",
+   "type": "display",
+   "packs": 36,
+   "price": null,
+   "market": 279.9,
+   "note": "Gate to the Games, zurzeit ausverkauft",
+   "date": "Dez 2026"
+  },
+  {
+   "set": "Entwicklungen in Paldea",
+   "type": "display",
+   "packs": 36,
+   "price": null,
+   "market": 349.9,
+   "note": "Gate to the Games, lieferbar",
+   "date": "Dez 2026"
+  },
+  {
+   "set": "Entwicklungen in Paldea",
+   "type": "display18",
+   "packs": 18,
+   "price": null,
+   "market": 159.9,
+   "note": "Gate to the Games, lieferbar",
+   "date": "Dez 2026"
+  },
+  {
+   "set": "Karmesin & Purpur",
+   "type": "display18",
+   "packs": 18,
+   "price": null,
+   "market": 159.9,
+   "note": "Gate to the Games, lieferbar",
    "date": "Dez 2026"
   }
  ],
  "watch": [
-  {
-   "set": "Erhabene Helden",
-   "type": "etb",
-   "potenzial": "hoch",
-   "why": "Größtes Set bisher, es gab keine einzelnen Booster zu kaufen, Mega-Dragoran-ex als begehrte Karte.",
-   "bisher": "neu"
-  },
   {
    "set": "Fatale Flammen",
    "type": "display",
@@ -209,6 +319,13 @@
    "bisher": "+133 %"
   },
   {
+   "set": "Erhabene Helden",
+   "type": "etb",
+   "potenzial": "mittel",
+   "why": "Größtes Set bisher, keine einzelnen Booster im Handel, Mega-Dragoran-ex als Zugpferd. In den USA fielen die Box-Preise ab Oktober, weil das Angebot aufholte.",
+   "bisher": "neu"
+  },
+  {
    "set": "Verlorener Ursprung",
    "type": "display",
    "potenzial": "mittel",
@@ -268,15 +385,15 @@
    "set": "Prismatische Entwicklungen",
    "type": "etb",
    "potenzial": "mittel",
-   "why": "Evoli-Sonderset, wurde aber stark nachgedruckt.",
+   "why": "Evoli-Sonderset; im November 2026 kam eine weitere Nachdruckwelle, die die Box-Preise in den USA gedrückt hat.",
    "bisher": "+138 %"
   },
   {
    "set": "30 Jahre Jubiläum",
    "type": "etb",
    "potenzial": "mittel",
-   "why": "Jubiläumsset, schon jetzt weit über UVP. Ein Einstieg ist teuer, Nachdrucke sind möglich.",
-   "bisher": "ca. +245 %"
+   "why": "Jubiläumsset, Bestseller bei TCGplayer. Handelspreise der Top-Trainer-Box sind zuletzt gefallen (ca. 143–185 € statt 190 €); Nachdrucke möglich.",
+   "bisher": "ca. +160 bis +235 %"
   },
   {
    "set": "Wachsendes Chaos",
@@ -305,6 +422,20 @@
    "potenzial": "mittel",
    "why": "Ordentlicher Anstieg seit Erscheinen.",
    "bisher": "+111 %"
+  },
+  {
+   "set": "Delta-Herrschaft",
+   "type": "display",
+   "potenzial": "mittel",
+   "why": "Starker Verkaufsstart (Platz 2 bei TCGplayer im November); Karten wie Rayquaza-ex und Raikou halten ihren Wert trotz schwächerem Markt. Display beim Pokémon Center zur UVP.",
+   "bisher": "neu"
+  },
+  {
+   "set": "Flinke Fäuste",
+   "type": "display",
+   "potenzial": "mittel",
+   "why": "Erscheint am 06.02.2027, noch keine Marktdaten. Vorbestellung nur zu UVP-nahen Preisen sinnvoll.",
+   "bisher": "neu"
   },
   {
    "set": "Clash der Rebellen",
@@ -396,7 +527,14 @@
    "potenzial": "gering",
    "why": "Bisher schwach, wurde viel gedruckt.",
    "bisher": "+37 %"
+  },
+  {
+   "set": "Dunkelnacht",
+   "type": "display",
+   "potenzial": "gering",
+   "why": "Laut TCGplayer sind die Verkäufe nach Erscheinen schnell zurückgegangen; Displays sind noch gut lieferbar.",
+   "bisher": "neu"
   }
  ],
- "watchInfo": "Bisherige Entwicklung: Display bzw. Box seit Erscheinen, US-Marktdaten (TCGplayer, Stand April 2026). Deutsche Preise können abweichen."
+ "watchInfo": "Bisherige Entwicklung: Display bzw. Box seit Erscheinen, überwiegend US-Marktdaten (TCGplayer, Stand April 2026; Trends TCGplayer 24.11.2026). 30 Jahre: deutsche Händlerpreise Dez 2026. Deutsche Preise können abweichen. Stand 25.12.2026."
 }
